@@ -1,0 +1,159 @@
+CREATE DATABASE IF NOT EXISTS Campus;
+        mysql> CREATE DATABASE IF NOT EXISTS Campus;
+        Query OK, 1 row affected, 1 warning (0.01 sec)
+
+
+SHOW DATABASES;
+
+        mysql> SHOW DATABASES;
+        +--------------------+
+        | Database           |
+        +--------------------+
+        | Campus             |
+        | information_schema |
+        | mysql              |
+        | performance_schema |
+        | sakila             |
+        | sys                |
+        | world              |
+        +--------------------+
+        7 rows in set (0.00 sec)
+
+
+USE Campus;
+        mysql> USE Campus;
+        Database changed
+
+
+CREATE TABLE IF NOT EXISTS Students (
+    StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    DateOfBirth DATE,
+    Email VARCHAR(100) UNIQUE
+);
+        Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+
+CREATE TABLE IF NOT EXISTS Faculty (
+    FacultyID INT AUTO_INCREMENT PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    Department VARCHAR(100),
+    Email VARCHAR(100) UNIQUE
+);
+        Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+
+CREATE TABLE IF NOT EXISTS Course (
+    CourseID INT AUTO_INCREMENT PRIMARY KEY,
+    CourseName VARCHAR(100) NOT NULL,
+    Credits INT CHECK (Credits > 0),
+    FacultyID INT,
+    FOREIGN KEY (FacultyID) REFERENCES Faculty(FacultyID)
+);
+        Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+
+
+-- Inserting records into Students table
+INSERT INTO Students (FirstName, LastName, DateOfBirth, Email) VALUES
+('John', 'Doe', '2000-05-15', 'john.doe@example.com'),
+('Jane', 'Smith', '2001-08-22', 'jane.smith@example.com'),
+('Emily', 'Johnson', '1999-12-30', 'emily.johnson@example.com'),
+('Michael', 'Brown', '2002-01-10', 'michael.brown@example.com'),
+('Sarah', 'Davis', '2000-03-25', 'sarah.davis@example.com'),
+('David', 'Wilson', '1998-07-14', 'david.wilson@example.com'),
+('Laura', 'Garcia', '2001-11-05', 'laura.garcia@example.com'),
+('James', 'Martinez', '1999-09-19', 'james.martinez@example.com'),
+('Linda', 'Hernandez', '2000-02-28', 'linda.hernandez@example.com'),
+('Robert', 'Lopez', '2002-04-18', 'robert.lopez@example.com');
+        Query OK, 10 rows affected (0.01 sec)
+        Records: 10  Duplicates: 0  Warnings: 0
+
+-- Inserting records into Faculty table
+INSERT INTO Faculty (FirstName, LastName, Department, Email) VALUES
+('Dr. Alice', 'White', 'Computer Science', 'alice.white@university.edu'),
+('Prof. Bob', 'Green', 'Mathematics', 'bob.green@university.edu'),
+('Dr. Carol', 'Black', 'Physics', 'carol.black@university.edu'),
+('Prof. Dan', 'Blue', 'Chemistry', 'dan.blue@university.edu'),
+('Dr. Eve', 'Red', 'Biology', 'eve.red@university.edu');
+        Query OK, 5 rows affected (0.01 sec)
+        Records: 5  Duplicates: 0  Warnings: 0
+
+-- Inserting records into Course table
+INSERT INTO Course (CourseName, Credits, FacultyID) VALUES
+('Introduction to Programming', 3, 1),
+('Calculus I', 4, 2),
+('Physics I', 4, 3),
+('Organic Chemistry', 4, 4),
+('Biology 101', 3, 5);
+        Query OK, 5 rows affected (0.01 sec)
+        Records: 5  Duplicates: 0  Warnings: 0
+
+CREATE TABLE IF NOT EXISTS Student_Registration (
+    RegistrationID INT AUTO_INCREMENT PRIMARY KEY,
+    StudentID INT,
+    CourseID INT,
+    RegistrationDate DATE DEFAULT '2025-01-26',
+    Status ENUM('Registered', 'Dropped', 'Completed') DEFAULT 'Registered',
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
+);
+        Query OK, 0 rows affected (0.05 sec)
+
+INSERT INTO Student_Registration (StudentID, CourseID, RegistrationDate, Status) VALUES
+(1, 1, '2025-01-26', 'Registered'),
+(2, 2, '2025-01-26', 'Registered'),
+(3, 3, '2025-01-26', 'Registered'),
+(4, 4, '2025-01-26', 'Registered'),
+(5, 5, '2025-01-26', 'Completed'),
+(1, 2, '2025-01-26', 'Dropped'),
+(2, 3, '2025-01-26', 'Registered'),
+(3, 4, '2025-01-26', 'Completed'),
+(4, 5, '2025-01-26', 'Registered'),
+(5, 1, '2025-01-26', 'Registered');
+        Query OK, 10 rows affected (0.01 sec)
+        Records: 10  Duplicates: 0  Warnings: 0
+
+
+
+ALTER TABLE Student_Registration
+ADD COLUMN semester VARCHAR(10) AFTER Status;
+        Query OK, 0 rows affected (0.05 sec)
+        Records: 0  Duplicates: 0  Warnings: 0
+
+
+
+SELECT
+    s.StudentID,
+    s.FirstName AS StudentFirstName,
+    s.LastName AS StudentLastName,
+    s.Email AS StudentEmail,
+    c.CourseID,
+    c.CourseName,
+    c.Credits,
+    sr.RegistrationDate,
+    sr.Status AS RegistrationStatus,
+    sr.semester
+FROM
+    Students s
+INNER JOIN
+    Student_Registration sr ON s.StudentID = sr.StudentID
+INNER JOIN
+    Course c ON sr.CourseID = c.CourseID;
+        +-----------+------------------+-----------------+---------------------------+----------+-----------------------------+---------+------------------+--------------------+----------+
+        | StudentID | StudentFirstName | StudentLastName | StudentEmail              | CourseID | CourseName                  | Credits | RegistrationDate | RegistrationStatus | semester |
+        +-----------+------------------+-----------------+---------------------------+----------+-----------------------------+---------+------------------+--------------------+----------+
+        |         1 | John             | Doe             | john.doe@example.com      |        1 | Introduction to Programming |       3 | 2025-01-26       | Registered         | NULL     |
+        |         5 | Sarah            | Davis           | sarah.davis@example.com   |        1 | Introduction to Programming |       3 | 2025-01-26       | Registered         | NULL     |
+        |         2 | Jane             | Smith           | jane.smith@example.com    |        2 | Calculus I                  |       4 | 2025-01-26       | Registered         | NULL     |
+        |         1 | John             | Doe             | john.doe@example.com      |        2 | Calculus I                  |       4 | 2025-01-26       | Dropped            | NULL     |
+        |         3 | Emily            | Johnson         | emily.johnson@example.com |        3 | Physics I                   |       4 | 2025-01-26       | Registered         | NULL     |
+        |         2 | Jane             | Smith           | jane.smith@example.com    |        3 | Physics I                   |       4 | 2025-01-26       | Registered         | NULL     |
+        |         4 | Michael          | Brown           | michael.brown@example.com |        4 | Organic Chemistry           |       4 | 2025-01-26       | Registered         | NULL     |
+        |         3 | Emily            | Johnson         | emily.johnson@example.com |        4 | Organic Chemistry           |       4 | 2025-01-26       | Completed          | NULL     |
+        |         5 | Sarah            | Davis           | sarah.davis@example.com   |        5 | Biology 101                 |       3 | 2025-01-26       | Completed          | NULL     |
+        |         4 | Michael          | Brown           | michael.brown@example.com |        5 | Biology 101                 |       3 | 2025-01-26       | Registered         | NULL     |
+        +-----------+------------------+-----------------+---------------------------+----------+-----------------------------+---------+------------------+--------------------+----------+
+        10 rows in set (0.00 sec)
