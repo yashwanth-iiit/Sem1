@@ -16,7 +16,7 @@ int main(int argno, char* args[]){
 
 	// Check if the number of arguments is less than 3
 	if(argno < 3){
-		perror("Incorrect usage ./a.out <input_filename> <flag> args\n");
+		perror("Incorrect usage ./a.out <input_filename> <flag> <args>\n");
 		return 1;
 	}
 
