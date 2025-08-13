@@ -30,12 +30,27 @@ int main(int argno, char* args[]){
 
 	// Take the flag from the command line arguments
 	int flag = atoi(args[2]);
+
+
+    string reversed = "MARGORP LASREVER ELIF";
+    string original   = "FILE REVERSAL PROGRAM";
+
+    cout<<"\n\n\t\t\t"<<reversed<<flush;
+
+    for (size_t i = 0; i < reversed.size(); i++) {
+		reversed[i] = original[i];
+		cout<<"\r\r\t\t\t"<<reversed<<flush;
+		usleep(75000);
+    }
+
+    cout << endl;
 	
 	// Create a directory for the assignment
-	const char* dir = "Assignment1";
-	cout << "Creating directory: " << dir << endl;
+	char* dir = "Assignment1";
 	mkdir(dir, 0700);
 	chdir(dir);
+	cout << "\n\n-----> Created directory: " << dir << endl;
+
 
 	//Create an output filename based on the flag and input filename
 	char output_filename[100];
@@ -56,6 +71,12 @@ int main(int argno, char* args[]){
 			char buffer[block_size_int];
 			ssize_t bytesread;
 			
+			ssize_t progressbar_size = 0, current_progress = 0;
+
+			progressbar_size = lseek(in_fd, 0, SEEK_END);
+			lseek(in_fd, 0, SEEK_SET);
+
+			cout << "\n\tPROGRESS - 0% - []";
 			while((bytesread = read(in_fd, buffer, block_size_int)) > 0){
 				for(int i = 0; i < bytesread / 2; i++){
 					char temp = buffer[i];
@@ -67,8 +88,15 @@ int main(int argno, char* args[]){
 					perror("write");
 					return 1;
 				}
+				current_progress += bytesread;
+				float status = (float)current_progress/progressbar_size * 100;
+				string showbar = "";
+				for(int i=0; i<(int)status/5; i++) showbar += "#"; 
+				cout<<"\r\tPROGRESS - " + to_string(status) + "% - [" + showbar + "]"<<flush;
+				usleep(500);
 			}
-		}
+			cout<<"\n\n-----> File reversal completed\n";
+		}   
     }
 	else if(flag == 1){ /*Fullfile reversal*/
 		if(argno != 3){
