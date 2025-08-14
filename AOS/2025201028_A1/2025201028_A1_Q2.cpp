@@ -10,6 +10,8 @@
 
 using namespace std;
 
+#define MAX_BUFFER_SIZE 1048576
+
 int d = 1;
 
 void print_perms(mode_t mode, char* name){
@@ -30,7 +32,7 @@ void print_perms(mode_t mode, char* name){
 int main(int argno, char* args[]){
 
     //check the number of args
-	if(argno < 5){
+	if(argno < 5 || argno > 7){
 		perror("Incorrect usage ./a.out <newfilepath> <oldfilepath> <directory> <flag> <args>\n");
 		return 1;
 	}
@@ -74,7 +76,12 @@ int main(int argno, char* args[]){
 			return 1;
 		}else { 
 			ssize_t  block_size_int = atoi(args[5]);
-			char buffer_new[block_size_int], buffer_old[block_size_int];
+			char* buffer_new = (char*)malloc(block_size_int);
+            char* buffer_old = (char*)malloc(block_size_int);
+            if(!buffer_new || !buffer_old) {
+				perror("Memory allocation failed");
+				return 1;
+			}
 			ssize_t bytesread_new, bytesread_old;
             ssize_t newtotal, oldtotal;
             struct stat fs1, fs2;
@@ -91,6 +98,8 @@ int main(int argno, char* args[]){
                         check = false;
 				}
 			}
+            free(buffer_new);
+            free(buffer_old);
             if(check == true)
                 printf("%d. Whether file contents are correctly processed: Yes\n",d++);
             else
@@ -117,8 +126,15 @@ int main(int argno, char* args[]){
 			return 1;
 		}else {
 			// Get the size of the input file
-			off_t size = lseek(oldf_fd, 0, SEEK_END);
-			char buffer_new[size], buffer_old[size];
+			off_t filesize = lseek(oldf_fd, 0, SEEK_END);
+            off_t buffer_size = MAX_BUFFER_SIZE;
+			char* buffer_new = (char*)malloc(buffer_size);
+            char* buffer_old = (char*)malloc(buffer_size);
+            if(!buffer_new || !buffer_old) {
+				perror("Memory allocation failed");
+				return 1;
+			}
+
 			lseek(oldf_fd,0,SEEK_SET);
 			
 			ssize_t bytesread_new, bytesread_old;
@@ -127,8 +143,15 @@ int main(int argno, char* args[]){
 
             bool check = true;
 			
-			while((bytesread_new = read(newf_fd, buffer_new, size)) > 0 &&
-                    (bytesread_old = read(oldf_fd, buffer_old, size)) > 0 && check){
+            off_t pos = filesize;
+			while(pos > 0 && check){
+                size_t to_read = (pos > (off_t)buffer_size) ? buffer_size : pos;
+				pos -= to_read;
+
+				lseek(newf_fd, pos, SEEK_SET);
+                bytesread_new = read(newf_fd, buffer_new, to_read);
+                bytesread_old = read(oldf_fd, buffer_old, to_read);
+
                 if(bytesread_new != bytesread_old) check = false;
                 newtotal += bytesread_new;
                 oldtotal += bytesread_old;
@@ -136,6 +159,8 @@ int main(int argno, char* args[]){
 					if(buffer_new[i] != buffer_old[bytesread_old-1-i]) 
                         check = false;
 				}
+                free(buffer_new);
+                free(buffer_old);
 			}
             
             if(check == true)
@@ -168,66 +193,99 @@ int main(int argno, char* args[]){
 			int end_index  	= atoi(args[6]);
 
 			/*1st Block reversal*/
-			off_t size1 = start_index;
-			char buffer_new[size1], buffer_old[size1];
+			off_t buffer_size = MAX_BUFFER_SIZE;
+			char* buffer_new = (char*)malloc(buffer_size);
+            char* buffer_old = (char*)malloc(buffer_size);
+            if(!buffer_new || !buffer_old) {
+				perror("Memory allocation failed");
+				return 1;
+			}
+
+            lseek(oldf_fd, 0, SEEK_SET);
+
 			ssize_t bytesread_new, bytesread_old;
             ssize_t oldtotal = 0, newtotal = 0;
             struct stat fs1, fs2;
             bool check = true;
 
-			bytesread_new = read(newf_fd, buffer_new, size1);
-            bytesread_old = read(oldf_fd, buffer_old, size1);
+			off_t pos = start_index;
+			while(pos > 0 && check){
+                size_t to_read = (pos > (off_t)buffer_size) ? buffer_size : pos;
+				pos -= to_read;
 
-            newtotal += bytesread_new;
-            oldtotal += bytesread_old;
+				lseek(newf_fd, pos, SEEK_SET);
+                bytesread_new = read(newf_fd, buffer_new, to_read);
+                bytesread_old = read(oldf_fd, buffer_old, to_read);
 
-            if(bytesread_new != bytesread_old) check = false;
-			
-			for(int i = 0; i < bytesread_new; i++){
-					if(buffer_new[i] != buffer_old[bytesread_old-1-i])
+                if(bytesread_new != bytesread_old) check = false;
+                newtotal += bytesread_new;
+                oldtotal += bytesread_old;
+				for(int i = 0; i < bytesread_new; i++){
+					if(buffer_new[i] != buffer_old[bytesread_old-1-i]) 
                         check = false;
+				}
+                free(buffer_new);
+                free(buffer_old);
 			}
             
 
 
-			/*Writing 2nd block as it is*/
+			/*2nd block*/
 			lseek(newf_fd, start_index, SEEK_SET);
             lseek(oldf_fd, start_index, SEEK_SET);
 			off_t size2 = end_index - start_index + 1;
-			char buffer2_new[size2], buffer2_old[size2];
 
-			bytesread_new = read(newf_fd, buffer2_new, size2);
-            bytesread_old = read(oldf_fd, buffer2_old, size2);
-            newtotal += bytesread_new;
-            oldtotal += bytesread_old;
+            while(size2 > 0){
+                size_t to_read = (size2 > (off_t)buffer_size) ? buffer_size : size2;
 
-            if(bytesread_new != bytesread_old) check = false;
-			
-			for(int i = 0; i < bytesread_new; i++){
-					if(buffer2_new[i] != buffer2_old[i])
-                        check = false;
-			}
+                bytesread_new = read(newf_fd, buffer_new, to_read);
+                bytesread_old = read(oldf_fd, buffer_old, to_read);
+                newtotal += bytesread_new;
+                oldtotal += bytesread_old;
+
+                if(bytesread_new != bytesread_old) check = false;
+                
+                for(int i = 0; i < bytesread_new; i++){
+                        if(buffer_new[i] != buffer_old[i])
+                            check = false;
+                }
+                size2 -= bytesread_new;
+                free(buffer_new);
+                free(buffer_old);
+            }
 
 
 			/*Writing 3rd Block reversal*/
 			off_t filesize = lseek(newf_fd, 0, SEEK_END);
-			off_t size3 = filesize - (end_index+1);		
-			lseek(newf_fd, end_index+1, SEEK_SET);
+			off_t block3_size = filesize - (end_index+1);
+            off_t block3_start = end_index + 1;
             lseek(oldf_fd, end_index+1, SEEK_SET);
-			char buffer3_new[size3], buffer3_old[size3];
-			
-			bytesread_new = read(newf_fd, buffer3_new, size3);
-            bytesread_old = read(oldf_fd, buffer3_old, size3);
-            newtotal += bytesread_new;
-            oldtotal += bytesread_old;
-            
-            if(bytesread_new != bytesread_old) check = false;
 
-			
-			for(int i = 0; i < bytesread_new; i++){
-					if(buffer3_new[i] != buffer3_old[bytesread_old -1 -i])
-                        check = false;
-			}
+            if(block3_size > 0){
+                pos = filesize;
+                while(pos > block3_size){
+                    size_t to_read = (pos - block3_start > (off_t)buffer_size) ? buffer_size : (pos - block3_start);
+					pos -= to_read;
+
+                    
+                    lseek(newf_fd, pos, SEEK_SET);
+
+                    bytesread_new = read(newf_fd, buffer_new, to_read);
+                    bytesread_old = read(oldf_fd, buffer_old, to_read);
+                    newtotal += bytesread_new;
+                    oldtotal += bytesread_old;
+                    
+                    if(bytesread_new != bytesread_old) check = false;
+
+                    
+                    for(int i = 0; i < bytesread_new; i++){
+                            if(buffer_new[i] != buffer_old[bytesread_old -1 -i])
+                                check = false;
+                    }
+                    free(buffer_new);
+                    free(buffer_old);
+                }
+            }
 
 
             if(check == true)
