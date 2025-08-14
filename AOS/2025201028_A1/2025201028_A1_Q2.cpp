@@ -159,9 +159,9 @@ int main(int argno, char* args[]){
 					if(buffer_new[i] != buffer_old[bytesread_old-1-i]) 
                         check = false;
 				}
-                free(buffer_new);
-                free(buffer_old);
 			}
+            free(buffer_new);
+            free(buffer_old);
             
             if(check == true)
                 printf("%d. Whether file contents are correctly processed: Yes\n",  d++);
@@ -224,10 +224,7 @@ int main(int argno, char* args[]){
 					if(buffer_new[i] != buffer_old[bytesread_old-1-i]) 
                         check = false;
 				}
-                free(buffer_new);
-                free(buffer_old);
 			}
-            
 
 
 			/*2nd block*/
@@ -250,8 +247,6 @@ int main(int argno, char* args[]){
                             check = false;
                 }
                 size2 -= bytesread_new;
-                free(buffer_new);
-                free(buffer_old);
             }
 
 
@@ -282,11 +277,10 @@ int main(int argno, char* args[]){
                             if(buffer_new[i] != buffer_old[bytesread_old -1 -i])
                                 check = false;
                     }
-                    free(buffer_new);
-                    free(buffer_old);
                 }
             }
-
+            free(buffer_new);
+            free(buffer_old);
 
             if(check == true)
                 printf("%d. Whether file contents are correctly processed: Yes\n",  d++);

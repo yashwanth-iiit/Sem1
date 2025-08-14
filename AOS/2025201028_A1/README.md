@@ -8,7 +8,7 @@ This repo contains two CPP files used for File reversal, Verification of the rev
         - Takes arguments : ./a.out <input file> 0 <block size>
         - Reverses each block consecutively.
         - Based on Block-Size - allocates a buffer Dynamically using malloc().
-        - read() system call is used to read the input file into the budder.
+        - read() system call is used to read the input file into the buffer.
         - Reversal is done throught swapping the first and last byte through a temporary variable.
         - Above operation is carried for the entire block.
         - Finally, the modified buffer is written back to the output using write() system call.
@@ -33,7 +33,7 @@ This repo contains two CPP files used for File reversal, Verification of the rev
         - Writes from [start-index, end-index]
         - Reverses from (end-index, EOF)
         - malloc() is used to allocate buffer dynamically, a MAX_BUFFER_SIZE of 1MB is used to handle big files.
-        - read() system call is used to read the input file into the budder.
+        - read() system call is used to read the input file into the buffer.
         - Reversal is done throught swapping the first and last byte through a temporary variable.
         - Above operation is carried till start-index(not inclusive)
         - write() is used to write content from start-index to end-index as it is to output file.
@@ -51,6 +51,10 @@ This repo contains two CPP files used for File reversal, Verification of the rev
         - stat() system call is used
         - Under this, st_mode, gives details about file type and permissions.
         - Masking operation b/w mode_t variable and user perms Flags gives information about Permissions.
+    - Usage - 
+        - For flag 0: ./a.out Assignment1/0 input.txt input.txt Assignment1 0 <block-size>
+        - For flag 1: ./a.out Assignment1/1 input.txt input.txt Assignment1 1
+        - For flag 2: ./a.out Assignment1/2 input.txt input.txt Assignment1 2 <start-index> <end-index>
     - Used Bits -
         - User 
             - S_IRUSR - Read
