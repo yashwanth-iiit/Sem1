@@ -1,9 +1,0 @@
-Hello, World!
-This is a sample text file.
-
-It includes:
-1. A line with numbers: 12345
-2. A line with special characters: !@#$%^&*()
-3. A blank line above this one.
-4. Multiple words on one line.
-5. And a final line with some punctuation.
