@@ -22,3 +22,5 @@ SQL scripts for stored Procedure
 5. SendWatchTimeReportForAll -
     - USAGE : Call SendWatchTimeReportForAll();
     - Same as previous, but displays all users, whether watched or didn't watch a show.
+
+GIT repo - https://github.com/yashwanth-iiit/SSDLabs.git
