@@ -1,14 +1,18 @@
+DROP PROCEDURE IF EXISTS AddSubscriberIfNotExists;
+
 DELIMITER //
 CREATE PROCEDURE AddSubscriberIfNotExists(IN subName VARCHAR(100))
 BEGIN
-    DECLARE UserCount INT DEFAULT 0;
+    DECLARE userCount INT DEFAULT 0;
+    DECLARE sub_ID INT;
 
-    -- Check if the subscriber already exists
-    SELECT COUNT(*) FROM Subscribers WHERE SubscriberName = subName INTO UserCount;
+    SELECT COUNT(*) FROM Subscribers WHERE SubscriberName = subName INTO userCount;
 
-    -- If the subscriber does not exist, insert a new record
-    IF UserCount = 0 THEN
-        Insert INTO Subscribers (SubscriberName) VALUES (subName);
+    IF userCount = 0 THEN
+        SELECT COALESCE(MAX(SubscriberID), 0)+1 FROM Subscribers INTO sub_ID; 
+        Insert INTO Subscribers (SubscriberID, SubscriberName, SubscriptionDate) VALUES (sub_ID, subName, CURDATE());
     END IF;
 END //
 DELIMITER ;
+
+-- Call AddSubscriberIfNotExists('SomeName');
