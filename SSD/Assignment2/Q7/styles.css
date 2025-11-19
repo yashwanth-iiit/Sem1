@@ -1,0 +1,401 @@
+/* 🎳 Bowling Game Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#canvas {
+    display: block;
+    background: #000;
+    height: calc(100vh - 120px); /* Leave space for controls at bottom */
+}
+
+#ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#gameInfo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #00ff88;
+    pointer-events: all;
+}
+
+#scoreBoard {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #ff6b6b;
+    pointer-events: all;
+    min-width: 200px;
+}
+
+#controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px; /* Fixed height to prevent flickering */
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    border-radius: 10px 10px 0 0;
+    border: 2px solid #4ecdc4;
+    border-bottom: none;
+    pointer-events: all;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.btn {
+    background: linear-gradient(45deg, #4ecdc4, #00ff88);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+}
+
+.btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Slider Styles */
+.slider-container {
+    display: inline-block;
+    margin: 10px;
+    text-align: center;
+    width: 180px; /* Fixed width to prevent layout shifts */
+    vertical-align: top;
+    padding: 5px 0; /* Add vertical padding for better spacing */
+}
+
+.slider-container label {
+    display: block;
+    margin-bottom: 8px; /* More space between label and slider */
+    font-weight: bold;
+    color: #4ecdc4;
+    height: 22px; /* Slightly taller for better readability */
+    line-height: 22px;
+    text-align: center; /* Center the label text */
+}
+
+/* Fixed width for value spans to prevent layout shift */
+#ballPositionValue, #powerValue, #spinValue {
+    display: inline-block;
+    min-width: 80px;
+    text-align: center;
+    font-weight: bold;
+    color: #ffffff; /* Make the values more prominent */
+}
+
+.slider {
+    width: 150px;
+    margin: 8px auto; /* Center the slider and add more space */
+    display: block; /* Ensure slider takes full width of container */
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: #333;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.slider:hover {
+    background: #444;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #00ff88;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    transition: all 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    background: #4ecdc4;
+    box-shadow: 0 0 15px rgba(78, 205, 196, 0.7);
+    transform: scale(1.1);
+}
+
+.slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #00ff88;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    border: none;
+}
+
+/* Direction Slider Specific */
+#directionSlider {
+    background: linear-gradient(to right, #ff6b6b 0%, #333 45%, #333 55%, #4ecdc4 100%);
+}
+
+#directionSlider::-webkit-slider-thumb {
+    background: #ffeb3b;
+    box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+}
+
+#directionSlider::-moz-range-thumb {
+    background: #ffeb3b;
+    box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+}
+
+/* Control Groups */
+.control-group {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.control-group .slider-container {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* Score Display */
+.score-frame {
+    display: inline-block;
+    margin: 2px;
+    padding: 8px 5px;
+    border: 1px solid #666;
+    border-radius: 5px;
+    min-width: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.current-frame {
+    border-color: #00ff88;
+    background: rgba(0, 255, 136, 0.2);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+#gameStatus {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    font-weight: bold;
+}
+
+/* Start Screen */
+#startScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+#startScreen h1 {
+    font-size: 4em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { 
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.8); 
+    }
+    to { 
+        text-shadow: 0 0 30px rgba(0, 255, 136, 1), 0 0 40px rgba(0, 255, 136, 0.8); 
+    }
+}
+
+.instruction {
+    margin: 10px 0;
+    font-size: 1.2em;
+    text-align: center;
+    color: #ccc;
+}
+
+/* Direction Indicator */
+.direction-indicator {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.direction-left {
+    color: #ff6b6b;
+}
+
+.direction-center {
+    color: #00ff88;
+}
+
+.direction-right {
+    color: #4ecdc4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #gameInfo, #scoreBoard {
+        font-size: 14px;
+        padding: 15px;
+    }
+    
+    #controls {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        transform: none;
+        padding: 15px;
+    }
+    
+    .control-group {
+        flex-direction: column;
+    }
+    
+    .slider-container {
+        margin: 5px 0;
+    }
+    
+    .slider {
+        width: 200px;
+    }
+    
+    #startScreen h1 {
+        font-size: 2.5em;
+    }
+    
+    .instruction {
+        font-size: 1em;
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    #gameInfo {
+        top: 10px;
+        left: 10px;
+        font-size: 12px;
+        padding: 10px;
+    }
+    
+    #scoreBoard {
+        top: 10px;
+        right: 10px;
+        font-size: 12px;
+        padding: 10px;
+        min-width: 150px;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 14px;
+        margin: 3px;
+    }
+    
+    .score-frame {
+        min-width: 30px;
+        padding: 5px 3px;
+        font-size: 10px;
+    }
+}
+
+/* Animation for successful throws */
+.strike-animation {
+    animation: strike-glow 1s ease-in-out;
+}
+
+.spare-animation {
+    animation: spare-glow 1s ease-in-out;
+}
+
+@keyframes strike-glow {
+    0%, 100% { 
+        color: #00ff88; 
+        text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+    50% { 
+        color: #ffeb3b; 
+        text-shadow: 0 0 20px rgba(255, 235, 59, 0.8), 0 0 30px rgba(255, 235, 59, 0.6);
+    }
+}
+
+@keyframes spare-glow {
+    0%, 100% { 
+        color: #4ecdc4; 
+        text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+    }
+    50% { 
+        color: #ff6b6b; 
+        text-shadow: 0 0 20px rgba(255, 107, 107, 0.8), 0 0 30px rgba(255, 107, 107, 0.6);
+    }
+}
+
+/* Gutter warning */
+.gutter-warning {
+    color: #ff6b6b;
+    animation: gutter-flash 0.5s ease-in-out 3;
+}
+
+@keyframes gutter-flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}

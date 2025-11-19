@@ -1,0 +1,102 @@
+/* Root variables and default font stack */
+:root{
+  --bg:#f7fafc;             /* page background */
+  --card:#ffffff;           /* card background */
+  --muted:#6b7280;          /* muted text color */
+  --accent:#2563eb;         /* accent color (blue) */
+  --ok:#10b981;             /* green success color */
+  --bad:#ef4444;            /* red error color */
+  --highlight:#fffa8d;      /* highlight color for selected cell */
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; /* font stack */
+}
+
+/* Make sizing predictable by including padding in width calculations */
+*{box-sizing:border-box}
+
+/* Full-height page, no default margin, set background and base text color */
+html,body{height:100%; margin:0; background:var(--bg); color:#111}
+
+/* Page container: centers content vertically and horizontally */
+.page{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px}
+
+/* Card: white panel with rounded corners and shadow */
+.card{
+  width:760px;
+  max-width:95%;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+  padding:22px;
+  overflow:hidden;
+}
+
+/* Header title style */
+.card-header h1{margin:0; font-size:20px; letter-spacing:-0.2px}
+/* Subtitle under the title */
+.card-header .subtitle{margin:6px 0 0; color:var(--muted); font-size:13px}
+
+/* Intro spacing */
+.intro{margin-top:14px}
+/* Definition paragraph look */
+.definition{margin:0 0 8px; color:var(--muted); line-height:1.45}
+/* Usage/instruction text style */
+.usage{margin:0 0 8px; color:var(--muted); font-size:14px}
+
+/* Controls row: horizontal layout, wrapped on small screens */
+.controls-row{
+  display:flex; gap:18px; align-items:center; margin-top:14px; flex-wrap:wrap;
+  justify-content:space-between;
+}
+
+/* Human controls grouping */
+.human-controls{display:flex; gap:10px; align-items:center}
+
+/* Generic button styling */
+.btn{padding:8px 12px; border-radius:8px; border:1px solid #e6e9ef; background:white; cursor:pointer; font-weight:600}
+/* Button active press effect */
+.btn:active{transform:translateY(1px)}
+/* Red button color hint */
+.btn.red{color:var(--bad); border-color:rgba(239,68,68,0.12)}
+/* Green button color hint */
+.btn.green{color:var(--ok); border-color:rgba(16,185,129,0.12)}
+/* Mode button base background */
+.mode{background:#f8fafc}
+/* Active mode button visual */
+.mode.active{background:#eef2ff; border-color:#dbeafe; color:var(--accent)}
+
+/* Result area style */
+.result{min-width:220px; color:var(--muted); font-size:14px}
+
+/* Lights row: layout and separator from controls */
+.lights-row{display:flex; gap:14px; align-items:center; margin-top:18px; padding-top:10px; border-top:1px solid #f1f5f9}
+/* Labels next to stoplights */
+.stoplight-label{font-size:13px; color:var(--muted); width:60px; text-align:center}
+/* Visual stoplight container styling */
+.stoplight.visual{width:70px; background:#1f2937; padding:10px; border-radius:8px; display:flex; flex-direction:column; align-items:center; gap:10px; box-shadow: inset 0 -6px 20px rgba(0,0,0,0.2)}
+/* Individual light default appearance */
+.light{width:36px; height:36px; border-radius:50%; background:#374151}
+/* When a red light element has class 'active' it becomes red */
+.light.red.active{background:var(--bad)}
+/* When a green light element has class 'active' it becomes green */
+.light.green.active{background:var(--ok)}
+
+/* Table section spacing */
+.table-section{margin-top:18px}
+/* Payoff table layout */
+.payoff{width:100%; border-collapse:collapse; margin-top:8px}
+/* Table cell basic styling */
+.payoff th, .payoff td{border:1px solid #e6e9ef; padding:10px 12px; text-align:center; font-size:14px}
+/* Highlight style applied when JS adds 'highlight' to a cell */
+.payoff td.highlight{background:var(--highlight); box-shadow: inset 0 0 0 2px rgba(241,196,15,0.12)}
+/* Table header cell style */
+.payoff th{background:#fbfdff; color:var(--muted); font-weight:600}
+
+/* Responsive adjustments for small screens */
+@media (max-width:640px){
+  /* Slightly reduce card padding */
+  .card{ padding:16px }
+  /* Adjust lights spacing */
+  .lights-row{flex-direction:row; gap:12px; align-items:center}
+  /* Smaller stoplight on narrow screens */
+  .stoplight.visual{width:56px}
+}

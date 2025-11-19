@@ -1,0 +1,126 @@
+<!-- Document type declaration: HTML5 -->
+<!DOCTYPE html>
+<!-- Root HTML element start -->
+<html>
+<!-- Head start: metadata and resources -->
+<head>
+  <!-- Character encoding -->
+  <meta charset="utf-8" />
+  <!-- Responsive viewport -->
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Page title shown in browser tab -->
+  <title>Nash Equilibrium - Stoplight Game</title>
+  <!-- Link to CSS stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Include script file, defer so it runs after parsing -->
+  <script src="script.js" defer></script>
+</head>
+<!-- Body start -->
+<body>
+  <!-- Main page wrapper with class 'page' -->
+  <main class="page">
+    <!-- Card container that centers and holds the app -->
+    <div class="card">
+      <!-- Header section of the card -->
+      <header class="card-header">
+        <!-- Main heading -->
+        <h1>Nash Equilibrium</h1>
+        <!-- Small subtitle underneath heading -->
+        <p class="subtitle">Stoplight game — Human vs Computer</p>
+      </header>
+
+      <!-- Introductory section -->
+      <section class="intro">
+        <!-- Definition paragraph -->
+        <p class="definition"><strong>Definition:</strong> A Nash equilibrium is a strategy profile where no player can increase their payoff by unilaterally changing only their own strategy.</p>
+        <!-- Usage hint / short instructions -->
+        <p class="usage">Click a Human choice. <strong>Responsive</strong> mode: computer picks the opposite. <strong>Random</strong> mode: clicking advances through the four possible states.</p>
+      </section>
+
+      <!-- Controls row: human buttons, mode buttons, and result -->
+      <section class="controls-row">
+        <!-- Human choice buttons group -->
+        <div class="human-controls">
+          <!-- Label for human controls -->
+          <label>Human:</label>
+          <!-- Button: human chooses Red -->
+          <button id="choose-red" class="btn red">Red</button>
+          <!-- Button: human chooses Green -->
+          <button id="choose-green" class="btn green">Green</button>
+        </div>
+
+        <!-- Mode control buttons -->
+        <div class="modes">
+          <!-- Responsive mode button (default active) -->
+          <button id="mode-responsive" class="mode btn active">Responsive</button>
+          <!-- Random mode button -->
+          <button id="mode-random" class="mode btn">Random</button>
+        </div>
+
+        <!-- Result display area for payoff and reasoning -->
+        <div id="result" class="result" aria-live="polite"></div>
+      </section>
+
+      <!-- Visual stoplights row -->
+      <section class="lights-row" aria-hidden="false">
+        <!-- Label for human stoplight -->
+        <div class="stoplight-label">Human</div>
+        <!-- Human visual stoplight container -->
+        <div class="stoplight visual" id="stoplight1">
+          <!-- Circular red light for human -->
+          <div class="light red" id="light1-red"></div>
+          <!-- Circular green light for human -->
+          <div class="light green" id="light1-green"></div>
+        </div>
+
+        <!-- Label for computer stoplight -->
+        <div class="stoplight-label">Computer</div>
+        <!-- Computer visual stoplight container -->
+        <div class="stoplight visual" id="stoplight2">
+          <!-- Circular red light for computer -->
+          <div class="light red" id="light2-red"></div>
+          <!-- Circular green light for computer -->
+          <div class="light green" id="light2-green"></div>
+        </div>
+      </section>
+
+      <!-- Payoff table section -->
+      <section class="table-section">
+        <!-- Table heading -->
+        <h3>Payoff Table (Human vs Computer)</h3>
+        <!-- Payoff table element -->
+        <table id="payoff-table" class="payoff">
+          <!-- Table head -->
+          <thead>
+            <!-- Header row with computer strategies -->
+            <tr><th></th><th>Computer: Red</th><th>Computer: Green</th></tr>
+          </thead>
+          <!-- Table body with payoff tuples -->
+          <tbody>
+            <!-- Row: Human chooses Red -->
+            <tr><th>Human: Red</th>
+              <!-- Cell: Human Red, Computer Red -->
+              <td data-human="red" data-computer="red">(-1, -1)</td>
+              <!-- Cell: Human Red, Computer Green -->
+              <td data-human="red" data-computer="green">(0, 3)</td>
+            </tr>
+            <!-- Row: Human chooses Green -->
+            <tr><th>Human: Green</th>
+              <!-- Cell: Human Green, Computer Red -->
+              <td data-human="green" data-computer="red">(3, 0)</td>
+              <!-- Cell: Human Green, Computer Green -->
+              <td data-human="green" data-computer="green">(-5, -5)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</body>
+    <script>
+      (function(){
+        document.querySelectorAll('.card, header, .intro, .controls-row, table, .stoplight').forEach(el=>el.classList.add('track-view'));
+      })();
+    </script>
+    <script src="../Q6/script.js"></script>
+</html>

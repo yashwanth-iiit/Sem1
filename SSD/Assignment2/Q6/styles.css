@@ -1,0 +1,13 @@
+/* Q6 demo styles - minimal */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #0f1724;
+  color: #e6eef6;
+}
+main { padding: 24px; max-width: 980px; margin: 0 auto; }
+.panel { background: rgba(255,255,255,0.03); padding: 16px; border-radius: 8px; margin: 16px 0; }
+.panel.long { height: 480px; overflow: auto; }
+button { padding: 8px 12px; border-radius: 6px; border: none; background: #2b6cb0; color: white; cursor: pointer; }
+button + button { margin-left: 8px; }
+.image-wrap img { max-width: 100%; height: auto; display: block; border-radius: 6px; }

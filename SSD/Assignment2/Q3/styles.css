@@ -1,0 +1,316 @@
+/* Mint Breeze Jigsaw Puzzle Styling */
+:root {
+  /* Matching the mint breeze palette from the main site */
+  --bg: linear-gradient(180deg, #f8fffb 0%, #eefefa 100%);
+  --text: #07323a;
+  --muted: #4f6b68;
+  --accent: #2dd4bf;
+  --accent-2: #06b6d4;
+  --white: #ffffff;
+  --shadow: rgba(11,23,40,0.06);
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Setup Section */
+.setup-section {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.upload-area {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.upload-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(45,212,191,0.3);
+}
+
+.upload-hint {
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Difficulty Selection */
+.difficulty-selector h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.difficulty-btn {
+  background: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 200ms ease;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.difficulty-btn:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(45,212,191,0.25);
+}
+
+.difficulty-btn span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-top: 0.3rem;
+  opacity: 0.8;
+}
+
+/* Game Area */
+.game-area {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(79,107,104,0.1);
+}
+
+#pieceCounter {
+  font-weight: 600;
+  color: var(--accent-2);
+}
+
+.new-game-btn {
+  background: var(--muted);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 200ms ease;
+}
+
+.new-game-btn:hover {
+  background: var(--text);
+}
+
+/* Puzzle Container */
+.puzzle-container {
+  display: flex;
+  justify-content: center;
+}
+
+.puzzle-board {
+  background: rgba(45,212,191,0.05);
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  min-height: 400px;
+  position: relative;
+  display: grid;
+  padding: 10px;
+  gap: 2px;
+}
+
+.puzzle-slot {
+  border: 1px solid rgba(45,212,191,0.3);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.puzzle-slot.filled {
+  border-color: var(--success);
+  background: var(--white);
+}
+
+/* Puzzle Pieces */
+.puzzle-piece {
+  border-radius: 6px;
+  cursor: grab;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  border: 2px solid transparent;
+  background-size: cover;
+  background-position: center;
+  aspect-ratio: 1;
+}
+
+.puzzle-piece:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(45,212,191,0.3);
+  border-color: var(--accent);
+}
+
+.puzzle-piece.dragging {
+  transform: rotate(5deg) scale(1.1);
+  box-shadow: 0 8px 20px rgba(45,212,191,0.4);
+  z-index: 1000;
+  border-color: var(--accent-2);
+}
+
+.puzzle-piece.placed {
+  cursor: default;
+  opacity: 1;
+  transform: none !important;
+  box-shadow: 0 0 0 2px var(--success) !important;
+  border-color: var(--success) !important;
+}
+
+/* Correct Placement Animation */
+@keyframes correctPlacement {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255,215,0,0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(255,215,0,0.3);
+    background-color: rgba(255,215,0,0.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255,215,0,0);
+  }
+}
+
+.correct-placement {
+  animation: correctPlacement 600ms ease-out;
+}
+
+/* Success Modal */
+.success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 3rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  animation: modalPop 300ms ease-out;
+}
+
+@keyframes modalPop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  color: var(--success);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.modal-content button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .puzzle-board {
+    max-width: 90vw;
+    max-height: 70vh;
+  }
+  
+  .difficulty-options {
+    grid-template-columns: 1fr;
+  }
+  
+  header h1 {
+    font-size: 2rem;
+  }
+}

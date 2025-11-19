@@ -1,3 +1,5 @@
+node_modules/
+
 token.txt
 Dsaps/opencvtuts
 Dsaps/2025201028_A1/build
@@ -5,4 +7,44 @@ Dsaps/2025201028_A1/
 Dsaps/2025201028_A1/opencv-4.x
 Dsaps/2025201028_A1/opencv.zip
 
+AOS/2025201028_A3/140MB.mp4
+AOS/2025201028_A3/Cat.mp4
+AOS/2025201028_A3/newCat.mp4
+AOS/2025201028_A3/not_imp
+AOS/2025201028_A3/newCat2.mp4
 
+# --- Archives & Compressed Files ---
+*.zip
+*.tar
+*.gz
+*.rar
+*1gb.txt
+.mp4
+
+# --- Compiled Object Files & Binaries ---
+*.o
+*.out
+*.exe
+# Specific binary files seen in your status
+client
+server
+tracker
+terminal_app
+mulserver
+
+# --- Large Data Sets ---
+*.csv
+*.jsonl
+*.txt
+# Keep Readme.txt if you want, but ignore other large txt dumps
+!Readme.txt
+!README.txt
+
+# --- Large PDFs (Textbooks) ---
+# Warning: This will ignore ALL PDFs. 
+# If you want to keep assignment PDFs, use a more specific pattern or force add them.
+*.pdf
+
+# --- System / IDE Files ---
+.DS_Store
+.vscode/

@@ -9,14 +9,14 @@
 #include "generic.h"
 #include "cd.h"
 #include "echo.h"
-#include "pwd.h"
+#include "custom_pwd.h"
 #include "history.h"
 #include "ls.h"
 #include "background.h"
 #include "search.h"
 #include "ioredirection.h"
-#include "pipe.h"
 #include "custom_signal.h"
+#include "pinfo.h"
 
 
 using namespace std;
@@ -93,6 +93,7 @@ int main(){
         else if(strcmp(args[0], "history") == 0)    handleHistory(args);
         else if(strcmp(args[0], "ls") == 0)         handleLs(args);
         else if(strcmp(args[0], "search") == 0)     handleSearch(args);
+        else if(strcmp(args[0], "pinfo") == 0)      handlePinfo(args);
         else                                        handleBg(args);
 
         cout << endl;

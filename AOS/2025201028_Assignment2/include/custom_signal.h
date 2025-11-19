@@ -4,4 +4,4 @@
 void ctrl_c(int);
 void ctrl_z(int);
 
-#endif  CUSTOM_SIGNAL_H
+#endif

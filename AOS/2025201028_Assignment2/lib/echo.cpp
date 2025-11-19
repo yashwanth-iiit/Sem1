@@ -8,6 +8,7 @@ void handleEcho(char* args[]){
     string res = "";
     while(args[size] != nullptr){
         res += string(args[size]);
+        res += " ";
         size++;
     }
     

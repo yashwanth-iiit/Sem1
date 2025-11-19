@@ -1,0 +1,18 @@
+printjsononeline(db.sales_work.insertOne({
+  orderId: "2025201028",
+  saleDate: new Date("2025-08-21"),
+  items: [{
+    name: "Custom Training Item",
+    tags: ["lab", "custom"],
+    price: 10.0,
+    quantity: 1
+  }],
+  storeLocation: "Training",
+  customer: {
+    email: "yashwanth.bk@students.iiit.ac.in",
+    age: 20,
+    satisfaction: 4
+  },
+  couponUsed: false,
+  purchaseMethod: "Online"
+}))

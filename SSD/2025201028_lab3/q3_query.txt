@@ -1,0 +1,7 @@
+printjsononeline(db.sales_work.updateOne(
+  {orderId : "2025201028"},
+  {
+    $inc :{"items.0.quantity" : 2},
+    $set : {"customer.satisfaction" : 5}
+    }
+))

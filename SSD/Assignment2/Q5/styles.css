@@ -1,0 +1,432 @@
+/* Data Dictionary Tool - Mint Breeze Theme */
+:root {
+  /* Matching mint breeze palette */
+  --bg: linear-gradient(180deg, #f8fffb 0%, #eefefa 100%);
+  --text: #07323a;
+  --muted: #4f6b68;
+  --accent: #2dd4bf;
+  --accent-2: #06b6d4;
+  --white: #ffffff;
+  --shadow: rgba(11,23,40,0.06);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: var(--white);
+  border: 2px solid var(--accent);
+  color: var(--text);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+  font-size: 1rem;
+}
+
+.tab-btn:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(45,212,191,0.25);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border-color: var(--accent-2);
+}
+
+/* Tab Content */
+.tab-content {
+  display: none;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px var(--shadow);
+  min-height: 500px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Input Section */
+.input-section h3 {
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.input-methods {
+  display: grid;
+  gap: 2rem;
+}
+
+.input-method {
+  border: 1px solid rgba(45,212,191,0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  background: rgba(45,212,191,0.02);
+}
+
+.input-method h4 {
+  margin-bottom: 1rem;
+  color: var(--accent-2);
+  font-size: 1.1rem;
+}
+
+/* File Upload */
+.upload-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+  margin-right: 1rem;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(45,212,191,0.3);
+}
+
+.file-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Textarea */
+#jsonInput {
+  width: 100%;
+  min-height: 300px;
+  padding: 1rem;
+  border: 2px solid rgba(45,212,191,0.2);
+  border-radius: 8px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: var(--white);
+  color: var(--text);
+  resize: vertical;
+}
+
+#jsonInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(45,212,191,0.1);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.generate-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(45,212,191,0.3);
+}
+
+.sample-btn, .clear-btn {
+  background: var(--white);
+  border: 2px solid var(--muted);
+  color: var(--text);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.sample-btn:hover, .clear-btn:hover {
+  background: var(--muted);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Validation Messages */
+.validation-messages {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  display: none;
+}
+
+.validation-messages.error {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: var(--error);
+  display: block;
+}
+
+.validation-messages.success {
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  color: var(--success);
+  display: block;
+}
+
+/* Instructions Section */
+.instructions-section h3 {
+  margin-bottom: 2rem;
+  color: var(--text);
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.db-instructions {
+  display: grid;
+  gap: 2rem;
+}
+
+.db-card {
+  border: 1px solid rgba(6,182,212,0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  background: rgba(6,182,212,0.02);
+}
+
+.db-card h4 {
+  color: var(--accent-2);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.db-card p {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.db-card pre {
+  background: var(--text);
+  color: #e5e7eb;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.db-card code {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+/* Results Section */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.results-header h3 {
+  color: var(--text);
+  font-size: 1.5rem;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.export-btn {
+  background: var(--accent-2);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.export-btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Results Containers */
+.diagram-container, .dictionary-container {
+  margin-bottom: 2rem;
+  border: 2px dashed rgba(45,212,191,0.3);
+  border-radius: 12px;
+  min-height: 300px;
+  padding: 2rem;
+}
+
+.placeholder {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+
+.placeholder h4 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .tab-navigation {
+    flex-direction: column;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .results-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  #jsonInput {
+    min-height: 200px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Loading States */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(45,212,191,0.3);
+  border-top: 3px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 🎯 NEW: Draggable Table Styles */
+.draggable-table {
+  transition: opacity 0.2s ease;
+  cursor: grab;
+}
+
+.draggable-table:hover {
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 8px rgba(45,212,191,0.3));
+}
+
+.draggable-table:active {
+  opacity: 0.8;
+  cursor: grabbing;
+  filter: drop-shadow(0 6px 12px rgba(45,212,191,0.4));
+}
+
+/* Relationship lines styling */
+.relationship {
+  pointer-events: none; /* Don't interfere with dragging */
+}
+
+/* SVG Diagram Container Enhancement */
+#diagramContainer {
+  position: relative;
+  overflow: visible;
+  min-height: 500px;
+}
+
+#diagramContainer svg {
+  overflow: visible;
+  user-select: none; /* Prevent text selection during drag */
+  background: linear-gradient(90deg, transparent 24px, rgba(45,212,191,0.1) 25px, rgba(45,212,191,0.1) 26px, transparent 27px), 
+              linear-gradient(transparent 24px, rgba(45,212,191,0.1) 25px, rgba(45,212,191,0.1) 26px, transparent 27px);
+  background-size: 25px 25px;
+}

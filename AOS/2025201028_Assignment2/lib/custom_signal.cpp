@@ -8,7 +8,7 @@ void ctrl_c(int sig){
     if(background) return;
     if(foreground_pid != 0){
         kill(foreground_pid, SIGINT);
-        cout << "Process killed : " << foreground_pid;
+        cout << "\nProcess killed : " << foreground_pid << endl;
         foreground_pid = 0;
     }
 }
@@ -17,7 +17,7 @@ void ctrl_z(int sig){
     if(background) return;
     if(foreground_pid != 0){
         kill(foreground_pid, SIGTSTP);
-        cout << "Process stopped : " << foreground_pid;
+        cout << "\nProcess stopped : " << foreground_pid << endl;
     }
     else{
         cout << endl;

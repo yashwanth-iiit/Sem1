@@ -1,0 +1,10 @@
+printjsononeline(db.sales_work.findOne(
+  {orderId: "2025201028"},
+  {
+    _id: 0,
+    orderId: 1,
+    storeLocation: 1,
+    purchaseMethod: 1,
+    "item0": {$arrayElemAt: ["$items.name", 0]}
+  }
+))

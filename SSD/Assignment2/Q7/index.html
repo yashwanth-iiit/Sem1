@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎳 Three.js Bowling Game - 3 Rounds</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Three.js Canvas -->
+        <canvas id="canvas"></canvas>
+
+
+
+        <!-- Game UI -->
+        <div id="ui">
+            <!-- Game Info Panel -->
+            <div id="gameInfo">
+                <div id="gameStatus">Welcome to 3-Round Bowling!</div>
+                <div>Round: <span id="currentFrame">1</span>/3</div>
+                <div>Ball: <span id="currentBall">1</span>/2</div>
+                <div>Pins Remaining: <span id="pinsRemaining">10</span></div>
+                <hr style="margin: 10px 0; border-color: #444;">
+            </div>
+
+            <!-- Score Board -->
+            <div id="scoreBoard">
+                <h3>🏆 SCORE: <span id="totalScore">0</span></h3>
+                <div id="frames"></div>
+            </div>
+
+            <!-- Controls -->
+            <div id="controls">
+                <div class="control-group">
+                    <div class="slider-container">
+                        <label>Ball: <span id="ballPositionValue" class="direction-center">CENTER</span></label>
+                        <input type="range" id="ballPositionSlider" class="slider" min="-0.8" max="0.8" step="0.05" value="0">
+                    </div>
+                    <div class="slider-container">
+                        <label>Power: <span id="powerValue">50</span>%</label>
+                        <input type="range" id="powerSlider" class="slider" min="10" max="100" value="50">
+                    </div>
+                    <div class="slider-container">
+                        <label>Spin: <span id="spinValue" class="direction-center">NONE</span></label>
+                        <input type="range" id="spinSlider" class="slider" min="-30" max="30" step="1" value="0">
+                    </div>
+                </div>
+                <div>
+                    <button class="btn" id="rollBtn" onclick="rollBall()">🎳 ROLL BALL</button>
+                    <button class="btn" id="resetBtn" onclick="resetGame()">🔄 NEW GAME</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Game Script -->
+    <script src="script.js"></script>
+</body>
+</html>

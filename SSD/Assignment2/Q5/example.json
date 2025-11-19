@@ -1,0 +1,169 @@
+{
+  "database": "ecommerce_db",
+  "tables": [
+    {
+      "name": "customers",
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "allowNull": false
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(50)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(50)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "isPrimaryKey": false,
+          "isUnique": true,
+          "allowNull": false
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": true
+        },
+        {
+          "name": "created_date",
+          "type": "DATETIME",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INT",
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "allowNull": false
+        },
+        {
+          "name": "product_name",
+          "type": "VARCHAR(100)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": true
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10,2)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "stock_quantity",
+          "type": "INT",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(50)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": true
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INT",
+          "isPrimaryKey": true,
+          "isUnique": true,
+          "allowNull": false
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "product_id",
+          "type": "INT",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "total_amount",
+          "type": "DECIMAL(10,2)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "order_date",
+          "type": "DATETIME",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "isPrimaryKey": false,
+          "isUnique": false,
+          "allowNull": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "fromTable": "customers",
+      "fromColumn": "customer_id",
+      "toTable": "orders",
+      "toColumn": "customer_id",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "toTable": "orders",
+      "toColumn": "product_id",
+      "fromTable": "products",
+      "fromColumn": "product_id",
+      "relationshipType": "one-to-many"
+    }
+  ]
+}

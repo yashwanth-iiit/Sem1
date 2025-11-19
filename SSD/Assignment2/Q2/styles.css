@@ -1,0 +1,250 @@
+
+/* Design tokens */
+:root {
+  /* Mint Breeze palette: fresh mint/teal accents and a very light mint background */
+  --bg: linear-gradient(180deg, #f8fffb 0%, #eefefa 100%); /* very light mint-tinted */
+  --page-overlay: #ffffff; /* card surfaces remain white for contrast */
+  --text: #07323a; /* deep teal for strong readability */
+  --muted: #4f6b68; /* subdued slate-teal for secondary text */
+  --accent: #2dd4bf; /* mint/teal accent */
+  --accent-2: #06b6d4; /* teal-blue accent */
+  --header-from: #2dd4bf; /* mint */
+  --header-to: #06b6d4; /* teal-blue */
+  --max-width: 1000px;
+  --gap: 1rem;
+}
+
+.header-class {
+  color: white;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, var(--header-from), var(--header-to));
+  padding: 2rem 1rem;
+  box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+}
+
+/* Base typography and layout */
+body {
+  font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+/* Smooth scroll for navigation */
+html { scroll-behavior: smooth; }
+
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Card and content backgrounds to sit on top of the page gradient */
+.card {
+  background: var(--page-overlay);
+  border: 1px solid rgba(13,37,63,0.06);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(11,23,40,0.06);
+  margin-bottom: 1rem;
+}
+
+/* Ensure Bootstrap .card parts inherit theme colors and remain readable */
+.card,
+.card .card-body,
+.card .card-header,
+.card p,
+.card li,
+.card td,
+.card th {
+  color: var(--text);
+}
+
+.card .card-header {
+  background: transparent;
+  border-bottom: 1px solid rgba(13,37,63,0.06);
+  font-weight: 600;
+}
+
+/* Gradient heading text utility */
+.heading-gradient {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+/* Navigation */
+.main-nav {
+  position: sticky;
+  top: 0;
+  /* glassy, translucent nav on light background */
+  background: rgba(255,255,255,0.75);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  box-shadow: 0 2px 6px rgba(11,23,40,0.04);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(11,23,40,0.04);
+  z-index: 100;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px 12px;
+  margin: 0;
+  border-radius: 999px;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  position: relative;
+}
+
+.main-nav a:hover {
+  background: rgba(14,165,233,0.06);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.main-nav a.active {
+  /* active pill uses accent gradient but remains subtle */
+  background: linear-gradient(90deg, rgba(14,165,233,0.12), rgba(124,58,237,0.12));
+  color: var(--text);
+}
+
+/* Subtle active state that matches the 'liquid glass' look but is more visible */
+.main-nav a.active,
+.nav-link.active {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  color: white !important;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 4px 12px rgba(124,58,237,0.12);
+}
+
+/* subtle underline indicator to help identify active link */
+.main-nav a.active::after,
+.nav-link.active::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 60%;
+  margin: 6px auto 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 3px;
+  opacity: 0.95;
+}
+
+.main-nav a:focus {
+  outline: 3px solid rgba(14,165,233,0.12);
+  outline-offset: 2px;
+}
+
+/* Override some Bootstrap utility classes when used with the dark theme */
+header.bg-light {
+  background: linear-gradient(135deg, var(--header-from), var(--header-to));
+  color: white;
+}
+
+nav.bg-white {
+  background: rgba(255,255,255,0.75) !important;
+  backdrop-filter: blur(6px);
+}
+
+nav.bg-white .nav-link {
+  color: var(--muted) !important;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+nav.bg-white .nav-link:hover,
+nav.bg-white .nav-link:focus {
+  background: rgba(14,165,233,0.06) !important;
+  color: var(--text) !important;
+}
+
+/* Footer styling: keep content aligned with .container and readable on dark background */
+footer.bg-light {
+  /* use the same header gradient so footer visually ties to header */
+  background: linear-gradient(135deg, var(--header-from), var(--header-to));
+  color: white;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Constrain footer text to same max-width and center it */
+footer.bg-light p {
+  max-width: var(--max-width);
+  margin: 0.25rem auto;
+  color: white;
+  line-height: 1.5;
+}
+
+footer.bg-light a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+footer.bg-light a:hover {
+  color: var(--accent-2);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  footer.bg-light p { padding: 0 12px; }
+}
+
+/* Tables: responsive and readable */
+/* Wrapper provides horizontal scrolling on small screens while tables remain centered */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto; /* center tables and keep consistent width */
+  border-collapse: collapse;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text);
+  table-layout: fixed; /* consistent column sizing */
+  word-break: break-word;
+}
+
+/* When there are many columns, allow the table to request horizontal space but keep centered within the wrapper */
+.table-wrapper table {
+  min-width: 600px;
+}
+
+table th,
+table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.light-text-row {
+  color: #ADADAD;
+}
+
+.container-fluid {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .main-nav { padding: 8px; gap: 6px; }
+  .header-class { padding: 1.5rem 1rem; }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigsaw Puzzle Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩 Jigsaw Puzzle Game</h1>
+            <p>Upload an image and start puzzling!</p>
+        </header>
+
+        <!-- Game Setup Section -->
+        <div class="setup-section" id="setupSection">
+            <div class="upload-area">
+                <input type="file" id="imageUpload" accept="image/*" hidden>
+                <button class="upload-btn" onclick="document.getElementById('imageUpload').click()">
+                    📁 Upload Image
+                </button>
+                <p class="upload-hint">Choose a JPG or PNG image</p>
+            </div>
+
+            <div class="difficulty-selector" id="difficultySection" style="display: none;">
+                <h3>Choose Difficulty Level</h3>
+                <div class="difficulty-options">
+                    <button class="difficulty-btn" data-level="5" data-grid="1x5">
+                        Easy (5 pieces)
+                        <span>1×5 grid</span>
+                    </button>
+                    <button class="difficulty-btn" data-level="20" data-grid="4x5">
+                        Medium (20 pieces)
+                        <span>4×5 grid</span>
+                    </button>
+                    <button class="difficulty-btn" data-level="40" data-grid="5x8">
+                        Hard (40 pieces)
+                        <span>5×8 grid</span>
+                    </button>
+                    <button class="difficulty-btn" data-level="80" data-grid="8x10">
+                        Expert (80 pieces)
+                        <span>8×10 grid</span>
+                    </button>
+                    <button class="difficulty-btn" data-level="100" data-grid="10x10">
+                        Master (100 pieces)
+                        <span>10×10 grid</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Area -->
+        <div class="game-area" id="gameArea" style="display: none;">
+            <div class="game-info">
+                <span id="pieceCounter">0 / 0 pieces placed</span>
+                <button class="new-game-btn" onclick="resetGame()">New Game</button>
+            </div>
+            
+            <div class="puzzle-container">
+                <div class="puzzle-board" id="puzzleBoard">
+                    <!-- Shuffled puzzle pieces will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="success-modal" id="successModal" style="display: none;">
+            <div class="modal-content">
+                <h2>🎉 Congratulations!</h2>
+                <p>You completed the puzzle!</p>
+                <button onclick="resetGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Tag UI elements for Q6 view-tracking
+        (function(){
+            document.querySelectorAll('header, .setup-section, .game-area, .panel, p, h1, h2, img').forEach(el=>el.classList.add('track-view'));
+        })();
+    </script>
+    <script src="../Q6/script.js"></script>
+</body>
+</html>

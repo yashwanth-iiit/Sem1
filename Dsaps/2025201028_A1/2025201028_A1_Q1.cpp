@@ -117,7 +117,7 @@ int main(int argc, char** argv){
         cout<<"Error : entered more width than image\n";
         return 1;
     }
-    if(n == 0){
+    if(n <= 0){
         cout<<"Error : can't generate zero point image\n";
         return 1;
     }
@@ -129,7 +129,7 @@ int main(int argc, char** argv){
         cout<<"Error : entered more height than image\n";
         return 1;
     }
-    if(m == 0){
+    if(m <= 0){
         cout<<"Error : can't generate zero point image\n";
         return 1;
     }

@@ -16,12 +16,6 @@ void handleIOredirect(char** args){
     parseCommands(args);
 
     int n = commands.size();
-    cout << "n : " << n << endl;
-    for(int i=0;i<n;i++){
-        for(int j=0; commands[i].args[j] != nullptr; j++)
-            cout << commands[i].args[j]<<" ";
-        cout << endl;
-    }
 
     int pipes[max(1,n-1)][2];
 

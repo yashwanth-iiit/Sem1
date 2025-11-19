@@ -12,22 +12,26 @@ void handleCD(char* args[]){
     size_t size = 0;
     while(args[size] != nullptr) size++;
 
-    getcwd(cwd, sizeof(cwd));
-    oldpwd = cwd;
-    
-    if(size < 2){
-        if(chdir(home) != 0){
-            perror("Unable to change to home directory");
-            return;
-        }
-         //printPrompt();
-         return;
-    }
-    if(chdir(args[1]) != 0){
-        perror("cd .. not possible");
+    if(getcwd(cwd, sizeof(cwd))==nullptr){
+        perror("getcwd failed in cd");
         return;
     }
-    // else
-    //     printPrompt();
-    return;
+    
+    const char* target = nullptr;
+    if(size < 2) {  // no argument, go to home
+        target = home;
+    } else if(strcmp(args[1], "-") == 0) {  // cd -
+        target = oldpwd.c_str();  // use previous dir
+    } else if(strcmp(args[1], "~") == 0) { // cd ~
+        target = home;
+    } else {
+        target = args[1];  // user-specified path
+    }
+
+    if(chdir(target) != 0) {
+        perror("cd not possible");
+        return;
+    }
+
+    oldpwd = string(cwd);
 }

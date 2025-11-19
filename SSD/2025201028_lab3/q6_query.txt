@@ -1,0 +1,23 @@
+printjsononeline(db.sales.aggregate([
+    {$unwind : "$items"},
+    {$match:{
+            saleDate : {
+                $gte : new Date("2015-01-01"),
+                $lt : new Date("2016-01-01")
+            }
+        }
+    },
+    {$group : {
+        _id : {$dateToString : {format: "%Y-%m", date:"$saleDate"}},
+        revenue : {$sum : {$multiply : ["$items.price", "$items.quantity"]}}
+    }},
+    {
+        $project:{
+            _id : 0,
+            month : "$_id",
+            revenue : {$toDouble : "$revenue"}
+        }
+    },
+    {$sort : {month : 1}}
+
+]).toArray())

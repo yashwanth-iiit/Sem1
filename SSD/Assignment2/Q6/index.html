@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Q6 — Event & View Tracker (Demo)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Q6 — Event & View Tracker (Demo)</h1>
+    <p>This page demonstrates a global tracker that logs user <strong>click</strong> and <strong>view</strong> events to the browser console.</p>
+
+    <section class="panel">
+      <h2>Interactive Elements</h2>
+      <button id="btnA">Click me (button)</button>
+      <button id="btnB" class="track-view">I'm also tracked for views</button>
+
+      <label for="select1">Choose an option (dropdown):</label>
+      <select id="select1">
+        <option value="a">Option A</option>
+        <option value="b">Option B</option>
+        <option value="c">Option C</option>
+      </select>
+
+      <input id="text1" placeholder="Type here (input)" />
+
+      <div class="image-wrap track-view">
+        <img id="demoImg" src="https://picsum.photos/420/140" alt="random" />
+      </div>
+
+      <p class="track-view">This paragraph is tracked as a "view" object. Scroll it into view to generate a view event.</p>
+
+      <a id="link1" href="#">A sample link</a>
+    </section>
+
+    <section class="panel long">
+      <h2>Long Content (Scroll to test view detection)</h2>
+      <!-- multiple paragraphs to force scrolling -->
+      <p class="track-view">Paragraph 1</p>
+      <p class="track-view">Paragraph 2</p>
+      <p class="track-view">Paragraph 3</p>
+      <p class="track-view">Paragraph 4</p>
+      <p class="track-view">Paragraph 5</p>
+      <p class="track-view">Paragraph 6</p>
+      <p class="track-view">Paragraph 7</p>
+    </section>
+
+    <section class="panel">
+      <h2>Controls</h2>
+      <button id="clearLog">Clear internal logs</button>
+      <button id="dumpLog">Dump internal logs to console</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

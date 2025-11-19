@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Data Dictionary Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>🗃️ Database Data Dictionary Generator</h1>
+            <p>Transform your database schema into beautiful documentation</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="input">1. Input Schema</button>
+            <button class="tab-btn" data-tab="instructions">2. Get Schema Guide</button>
+            <button class="tab-btn" data-tab="results">3. View Results</button>
+        </div>
+
+        <!-- Tab Content Areas -->
+        
+        <!-- Input Tab -->
+        <div class="tab-content active" id="input">
+            <div class="input-section">
+                <div class="input-methods">
+                    <h3>Choose Input Method:</h3>
+
+                    
+                    <!-- Method 1: Upload JSON File -->
+                    <div class="input-method">
+                        <h4>📁 Upload JSON File</h4>
+                        <input type="file" id="jsonFileUpload" accept=".json" style="display: none;">
+                        <button class="upload-btn" onclick="document.getElementById('jsonFileUpload').click()">
+                            Choose JSON File
+                        </button>
+                        <span class="file-status" id="fileStatus">No file selected</span>
+                    </div>
+
+                    <!-- Validation Messages -->
+                    <div id="validationMessages" class="validation-messages"></div>
+                    
+                    <!-- Method 2: Paste JSON -->
+                    <div class="input-method">
+                        <h4>📝 Paste JSON Schema</h4>
+                        <textarea id="jsonInput" placeholder="Paste your database schema JSON here..."></textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="generateBtn" class="generate-btn"> Generate Dictionary</button>
+                        <button id="loadSampleBtn" class="sample-btn"> Load Sample Data</button>
+                        <button id="clearBtn" class="clear-btn"> Clear</button>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <!-- Instructions Tab -->
+        <div class="tab-content" id="instructions">
+            <div class="instructions-section">
+                <h3>📚 How to Extract Your Database Schema</h3>
+                
+                <div class="db-instructions">
+                    <!-- MySQL Instructions -->
+                    <div class="db-card">
+                        <h4>🐬 MySQL</h4>
+                        <p>Run this query to get table structure:</p>
+                        <pre><code>SELECT 
+    TABLE_NAME as table_name,
+    COLUMN_NAME as column_name,
+    DATA_TYPE as data_type,
+    IS_NULLABLE as is_nullable,
+    COLUMN_KEY as column_key,
+    EXTRA as extra
+FROM INFORMATION_SCHEMA.COLUMNS 
+WHERE TABLE_SCHEMA = 'your_database_name'
+ORDER BY TABLE_NAME, ORDINAL_POSITION;</code></pre>
+                    </div>
+
+                    <!-- PostgreSQL Instructions -->
+                    <div class="db-card">
+                        <h4>🐘 PostgreSQL</h4>
+                        <p>Use this query for PostgreSQL:</p>
+                        <pre><code>SELECT 
+    table_name,
+    column_name,
+    data_type,
+    is_nullable,
+    column_default
+FROM information_schema.columns 
+WHERE table_schema = 'public'
+ORDER BY table_name, ordinal_position;</code></pre>
+                    </div>
+
+                    <!-- JSON Format Guide -->
+                    <div class="db-card">
+                        <h4>📄 Expected JSON Format</h4>
+                        <p>Convert your database results to this format:</p>
+                        <pre><code>{
+  "database": "your_db_name",
+  "tables": [
+    {
+      "name": "table_name",
+      "description": "What this table stores",
+      "columns": [
+        {
+          "name": "column_name",
+          "type": "data_type",
+          "isPrimaryKey": true/false,
+          "isUnique": true/false,
+          "isNullable": true/false,
+          "isAutoIncrement": true/false,
+          "description": "What this column represents"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "table1.foreign_key_column",
+      "to": "table2.primary_key_column",
+      "type": "one-to-many",
+      "description": "How tables relate"
+    }
+  ]
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Tab -->
+        <div class="tab-content" id="results">
+            <div class="results-section">
+                <div class="results-header">
+                    <h3>📊 Generated Data Dictionary</h3>
+                    <div class="export-buttons" style="display: none;">
+                        <button id="exportHtmlBtn" class="export-btn">📄 Export HTML</button>
+                        <button id="exportPdfBtn" class="export-btn">📑 Export PDF</button>
+                    </div>
+                </div>
+
+                <!-- Results will be populated here -->
+                <div id="diagramContainer" class="diagram-container">
+                    <div class="placeholder">
+                        <h4>🎯 Your ER Diagram Will Appear Here</h4>
+                        <p>Upload or paste your schema and click "Generate Dictionary"</p>
+                    </div>
+                </div>
+
+                <div id="dictionaryContainer" class="dictionary-container">
+                    <div class="placeholder">
+                        <h4>📖 Data Dictionary Will Appear Here</h4>
+                        <p>Detailed tables with column information, constraints, and descriptions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Tag inputs and result areas for Q6 view-tracking
+        (function(){
+            document.querySelectorAll('.container, .tab-content, textarea, table, .diagram-container, .dictionary-container').forEach(el=>el.classList.add('track-view'));
+        })();
+    </script>
+    <script src="../Q6/script.js"></script>
+</body>
+</html>
