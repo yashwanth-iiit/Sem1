@@ -30,9 +30,9 @@ int* seamCarving(Mat red, Mat green, Mat blue){
     }
 
     int** parent = new int*[sx];
-    int** dp = new int*[sx];
+    long long** dp = new long long*[sx];
     for (int i = 0; i < sx; i++){
-        dp[i] = new int[sy];
+        dp[i] = new long long[sy];
         parent[i] = new int[sy];
     }
 
@@ -41,9 +41,9 @@ int* seamCarving(Mat red, Mat green, Mat blue){
 
     for(int i=1;i<sx;i++){
         for(int j=0;j<sy;j++){
-            int left = (j>0) ? dp[i-1][j-1] : INT_MAX;
-            int mid = dp[i-1][j];
-            int right = (j<sy-1) ? dp[i-1][j+1] : INT_MAX;
+            long long left = (j>0) ? dp[i-1][j-1] : LLONG_MAX;
+            long long mid = dp[i-1][j];
+            long long right = (j<sy-1) ? dp[i-1][j+1] : LLONG_MAX;
 
             dp[i][j] = energy[i][j] + min(left,min(mid,right));
             if(left <= mid && left <= right) parent[i][j] = j-1;
@@ -163,6 +163,14 @@ int main(int argc, char** argv){
         imshow(resized, image);
         waitKey(1);
     }
+
+    // Extract filename and extension
+    size_t lastdot = s.find_last_of(".");
+    string rawname = s.substr(0, lastdot);
+    string extension = s.substr(lastdot);
+
+    string output_s = rawname + "_carved" + extension;
+    imwrite(output_s, image);
 
     waitKey(0);
     destroyAllWindows();    
